@@ -1,1 +1,25 @@
-// C++ particle motion engine compiled to WebAssembly.\nextern "C" {\n__attribute__((visibility("default"))) float particle_x(float t,int i,int count){float p=t*(.00018f+(i%7)*.000013f)+(6.2831853f*i/(count?count:1));while(p>6.2831853f)p-=6.2831853f;while(p<0)p+=6.2831853f;float y=p>3.14159265f?p-3.14159265f:p;float s=(4.f/3.14159265f)*y-(4.f/(3.14159265f*3.14159265f))*y*(y-3.14159265f);if(p>3.14159265f)s=-s;return s;}\n__attribute__((visibility("default"))) float particle_y(float t,int i,int count){return particle_x(t+1700.f+i*37.f,i+11,count);}\n__attribute__((visibility("default"))) int engine_version(){return 1;}\n}
+#include <emscripten/emscripten.h>
+#include <cmath>
+
+// Small deterministic particle-motion engine for the portfolio canvas.
+extern "C" {
+
+EMSCRIPTEN_KEEPALIVE
+float particle_x(float t, int i, int count) {
+    const float tau = 6.28318530718f;
+    const float phase = t * (0.00018f + (i % 7) * 0.000013f)
+                      + tau * static_cast<float>(i) / static_cast<float>(count > 0 ? count : 1);
+    return std::sin(phase);
+}
+
+EMSCRIPTEN_KEEPALIVE
+float particle_y(float t, int i, int count) {
+    return particle_x(t + 1700.0f + static_cast<float>(i) * 37.0f, i + 11, count);
+}
+
+EMSCRIPTEN_KEEPALIVE
+int engine_version() {
+    return 1;
+}
+
+}
