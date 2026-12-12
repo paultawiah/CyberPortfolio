@@ -1,8 +1,8 @@
 (()=>{
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const intro=$('#ghost-intro'), enter=$('#ghost-enter'), skip=$('#ghost-skip');
- const closeIntro=()=>{intro?.classList.add('is-gone');sessionStorage.setItem('ghostIntroSeen','1')};
+ document.body.classList.add('ghost-ready');\n const intro=$('#ghost-intro'), enter=$('#ghost-enter'), skip=$('#ghost-skip');
+ const closeIntro=()=>{intro?.classList.add('is-gone');try{sessionStorage.setItem('ghostIntroSeen','1')}catch(e){}};
  if(intro){if(sessionStorage.getItem('ghostIntroSeen')==='1'||reduce)closeIntro();enter?.addEventListener('click',closeIntro);skip?.addEventListener('click',closeIntro)}
  // Mobile navigation
  const menu=$('.menu-toggle'),nav=$('.primary-nav');
