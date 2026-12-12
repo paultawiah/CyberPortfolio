@@ -1,9 +1,10 @@
 (()=>{
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- document.body.classList.add('ghost-ready');\n const intro=$('#ghost-intro'), enter=$('#ghost-enter'), skip=$('#ghost-skip');
+ document.body.classList.add('ghost-ready');
+ const intro=$('#ghost-intro'), enter=$('#ghost-enter'), skip=$('#ghost-skip');
  const closeIntro=()=>{intro?.classList.add('is-gone');try{sessionStorage.setItem('ghostIntroSeen','1')}catch(e){}};
- if(intro){if(sessionStorage.getItem('ghostIntroSeen')==='1'||reduce)closeIntro();enter?.addEventListener('click',closeIntro);skip?.addEventListener('click',closeIntro)}
+ if(intro){let seen=false;try{seen=sessionStorage.getItem('ghostIntroSeen')==='1'}catch(e){}if(seen||reduce)closeIntro();enter?.addEventListener('click',closeIntro);skip?.addEventListener('click',closeIntro)}
  // Mobile navigation
  const menu=$('.menu-toggle'),nav=$('.primary-nav');
  if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open)});nav.addEventListener('click',e=>{if(e.target.closest('a')){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');menu.focus()}})}
