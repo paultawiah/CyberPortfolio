@@ -27,7 +27,6 @@ jobs:
             -sMODULARIZE=1 \
             -sEXPORT_NAME=createGhostEngine \
             -sEXPORTED_FUNCTIONS='["_particle_x","_particle_y","_engine_version"]' \
-            -sEXPORTED_RUNTIME_METHODS='[]' \
             -sALLOW_MEMORY_GROWTH=1 \
             -o animation.js
       - name: Commit browser-ready WASM assets
