@@ -21,7 +21,55 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main">\n
+  <div class="ghost-intro" id="ghost-intro" aria-label="Portfolio introduction">
+    <div class="intro-noise"></div><div class="intro-fingerprint" aria-hidden="true">◎</div>
+    <p class="ghost-kicker">INDEPENDENT SECURITY PORTFOLIO / GHANA</p>
+    <h2>GHOST<br><span>PROTOCOL</span></h2>
+    <p class="ghost-intro-line">INITIALISING IDENTITY SEQUENCE <b>···</b></p>
+    <button class="ghost-enter" id="ghost-enter" type="button">ENTER THE SYSTEM <span>↗</span></button>
+    <button class="ghost-skip" id="ghost-skip" type="button">SKIP INTRO</button>
+  </div>
+  <div class="ghost-toolbar" aria-label="Experience controls">
+    <span><i class="status-dot"></i> SYSTEM ONLINE <b id="engine-status">JS FALLBACK</b></span>
+    <div><button id="sound-toggle" type="button" aria-pressed="false">SOUND: OFF</button><button id="motion-toggle" type="button" aria-pressed="false">MOTION: ON</button></div>
+  </div>
+  <section class="ghost-world" id="ghost-world" aria-label="Interactive cyber environment">
+    <canvas id="ghost-canvas" aria-hidden="true"></canvas>
+    <div class="ghost-world-copy"><p class="ghost-kicker">GHOST PROTOCOL / 001</p><h2>THE NETWORK<br><span>IS ALIVE.</span></h2><p>A visual playground for systems thinking. Explore the nodes, inspect the signals, and open the terminal.</p>
+      <div class="ghost-world-actions"><a class="button button-primary" href="#ghost-terminal">ACCESS TERMINAL ↘</a><a class="ghost-text-link" href="#ghost-map">EXPLORE NETWORK ↓</a></div>
+    </div>
+    <div class="world-readout"><span>NODE FIELD <b id="node-count">024</b></span><span>THREAT SIMULATION <b>OFFLINE</b></span><span>ENGINE <b id="world-engine">NATIVE</b></span></div>
+    <button class="radar-toggle" id="radar-toggle" type="button" aria-pressed="false">RADAR SCAN: OFF</button>
+  </section>
+  <section class="ghost-console-section" id="ghost-terminal">
+    <div class="ghost-section-head"><p class="ghost-kicker">02 / COMMAND INTERFACE</p><h2>Talk to the<br><span>system.</span></h2><p>A small interactive terminal. Try <code>help</code>, <code>about</code>, <code>skills</code>, <code>projects</code>, or <code>contact</code>.</p></div>
+    <div class="ghost-terminal">
+      <div class="terminal-title"><span><i></i><i></i><i></i></span><b>pt@ghost-protocol: ~</b><span>LOCAL SIMULATION</span></div>
+      <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"><p>GHOST PROTOCOL [Version 1.0.26]</p><p>Type <b>help</b> to list available commands.</p></div>
+      <form class="terminal-form" id="terminal-form"><label for="terminal-input">pt@ghost:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type a command…"><button type="submit">RUN ↵</button></form>
+    </div>
+  </section>
+  <section class="ghost-map-section" id="ghost-map">
+    <div class="ghost-section-head"><p class="ghost-kicker">03 / KNOWLEDGE GRAPH</p><h2>Connected by<br><span>curiosity.</span></h2><p>Explore how my learning areas connect. Select a node to inspect it.</p></div>
+    <div class="ghost-map-layout"><div class="constellation" id="constellation" aria-label="Interactive skills and projects map">
+      <svg viewBox="0 0 600 420" role="img" aria-label="Connected map of skills and projects"><g class="constellation-lines"><path d="M300 205 145 90M300 205 455 90M300 205 125 310M300 205 475 310M300 205 300 45M145 90 300 45M455 90 300 45M125 310 300 355M475 310 300 355"/></g></svg>
+      <button class="map-node node-core is-active" data-node="core" style="--x:50%;--y:49%">PAUL<br>TAWIAH</button>
+      <button class="map-node" data-node="security" style="--x:24%;--y:22%">SECURITY</button><button class="map-node" data-node="networking" style="--x:76%;--y:22%">NETWORK</button>
+      <button class="map-node" data-node="linux" style="--x:21%;--y:74%">LINUX</button><button class="map-node" data-node="support" style="--x:79%;--y:74%">IT SUPPORT</button>
+      <button class="map-node" data-node="google" style="--x:50%;--y:11%">GOOGLE CERT</button><button class="map-node" data-node="creative" style="--x:50%;--y:88%">CREATIVE</button>
+    </div><aside class="map-inspector" aria-live="polite"><p class="ghost-kicker">NODE INSPECTOR</p><h3 id="map-title">PAUL TAWIAH</h3><p id="map-description">A developing cybersecurity professional focused on strong fundamentals, practical learning and creative experimentation.</p><span id="map-tag">IDENTITY NODE / ROOT</span></aside></div>
+  </section>
+  <section class="ghost-soc-section" id="ghost-soc">
+    <div class="ghost-section-head"><p class="ghost-kicker">04 / SECURITY OPERATIONS SIMULATOR</p><h2>Observe.<br><span>Investigate.</span></h2><p>Fictional events for interface demonstration only. This dashboard does not monitor a real network or detect live threats.</p></div>
+    <div class="soc-dashboard"><div class="soc-top"><span><i class="status-dot"></i> TRAINING ENVIRONMENT</span><b>SIMULATED EVENT STREAM</b><span id="soc-clock">--:--:--</span></div>
+      <div class="soc-metrics"><article><small>EVENTS REVIEWED</small><strong id="soc-events">128</strong><span>SIMULATED</span></article><article><small>OPEN INVESTIGATIONS</small><strong id="soc-open">03</strong><span>TRAINING QUEUE</span></article><article><small>RISK POSTURE</small><strong class="risk-low">LOW</strong><span>DEMO STATE</span></article></div>
+      <div class="soc-feed-head"><b>EVENT LOG</b><span>DEMO DATA / NOT LIVE</span></div><div class="soc-feed" id="soc-feed" aria-live="polite"><p><time>14:02:18</time><b class="event-info">INFO</b> Lab environment initialised.</p><p><time>14:02:21</time><b class="event-review">REVIEW</b> Authentication event queued for review.</p><p><time>14:02:24</time><b class="event-pass">PASS</b> Access policy check completed.</p></div>
+      <div class="soc-controls"><button id="soc-event" type="button">GENERATE DEMO EVENT +</button><button id="soc-clear" type="button">CLEAR FEED</button></div>
+    </div>
+  </section>
+  <div class="ghost-easter" id="ghost-easter" role="status" aria-live="polite"></div>
+
     <section class="hero" id="top">
       <div class="hero-copy">
         <p class="availability"><span aria-hidden="true"></span> Open to entry-level opportunities</p>
