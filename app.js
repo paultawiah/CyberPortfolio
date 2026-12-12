@@ -1,57 +1,49 @@
 (()=>{
-  const menu=document.querySelector('.menu-toggle');
-  const nav=document.querySelector('.primary-nav');
-  if(menu&&nav){
-    menu.addEventListener('click',()=>{
-      const open=menu.getAttribute('aria-expanded')!=='true';
-      menu.setAttribute('aria-expanded',String(open));
-      nav.classList.toggle('is-open',open);
-    });
-    nav.addEventListener('click',e=>{
-      if(e.target.closest('a')){
-        menu.setAttribute('aria-expanded','false');
-        nav.classList.remove('is-open');
-      }
-    });
-    document.addEventListener('keydown',e=>{
-      if(e.key==='Escape'){
-        menu.setAttribute('aria-expanded','false');
-        nav.classList.remove('is-open');
-        menu.focus();
-      }
-    });
-  }
-
-  const year=document.getElementById('year');
-  if(year) year.textContent=new Date().getFullYear();
-
-  // Progressive enhancement: content remains visible if observers are unavailable.
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduceMotion && 'IntersectionObserver' in window){
-    document.documentElement.classList.add('js-motion');
-    const revealGroups=[
-      '.about-section > *',
-      '.capability-card',
-      '.lab-card',
-      '.creative-card',
-      '.credential-heading',
-      '.credential-card',
-      '.contact-poster > *'
-    ];
-    revealGroups.forEach(selector=>{
-      document.querySelectorAll(selector).forEach((element,index)=>{
-        element.setAttribute('data-reveal','');
-        element.style.setProperty('--reveal-delay',Math.min(index%4,3)*100+'ms');
-      });
-    });
-    const observer=new IntersectionObserver((entries,instance)=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add('is-visible');
-          instance.unobserve(entry.target);
-        }
-      });
-    },{threshold:.14,rootMargin:'0px 0px -45px 0px'});
-    document.querySelectorAll('[data-reveal]').forEach(element=>observer.observe(element));
-  }
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const intro=$('#ghost-intro'), enter=$('#ghost-enter'), skip=$('#ghost-skip');
+ const closeIntro=()=>{intro?.classList.add('is-gone');sessionStorage.setItem('ghostIntroSeen','1')};
+ if(intro){if(sessionStorage.getItem('ghostIntroSeen')==='1'||reduce)closeIntro();enter?.addEventListener('click',closeIntro);skip?.addEventListener('click',closeIntro)}
+ // Mobile navigation
+ const menu=$('.menu-toggle'),nav=$('.primary-nav');
+ if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open)});nav.addEventListener('click',e=>{if(e.target.closest('a')){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');menu.focus()}})}
+ const year=$('#year');if(year)year.textContent=new Date().getFullYear();
+ // Progressive scroll reveal
+ if(!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('js-motion');const selectors=['.about-section > *','.capability-card','.lab-card','.creative-card','.credential-heading','.credential-card','.contact-poster > *','.ghost-section-head','.ghost-terminal','.ghost-map-layout','.soc-dashboard'];selectors.forEach(sel=>$$ (sel).forEach((el,i)=>{el.dataset.reveal='';el.style.setProperty('--reveal-delay',(i%4)*85+'ms')}));const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});$$('[data-reveal]').forEach(el=>io.observe(el))}
+ // Animated cyber signal field; uses compiled C++ WebAssembly when the Emscripten build is present.
+ const canvas=$('#ghost-canvas'),ctx=canvas?.getContext('2d');let W=0,H=0,raf=0,paused=reduce,radar=false,wasm=null;
+ const points=Array.from({length:innerWidth<600?34:68},(_,i)=>({i,phase:i*2.399,depth:.25+Math.random()*.75}));
+ function resize(){if(!canvas)return;const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6);W=r.width;H=r.height;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0)}
+ const engineLabel=$('#engine-status'),worldEngine=$('#world-engine');
+ function motion(p,t){if(wasm){try{return [wasm._particle_x(t,p.i,points.length),wasm._particle_y(t,p.i,points.length)]}catch(e){}}return [Math.sin(t*.00022+p.phase),Math.cos(t*.00019+p.phase*1.31)]}
+ function draw(t){if(!ctx||paused)return;ctx.clearRect(0,0,W,H);const cx=W*.69,cy=H*.5,scale=Math.min(W,H)*.39;const coords=points.map(p=>{const [x,y]=motion(p,t);return {x:cx+x*scale*p.depth,y:cy+y*scale*.72*p.depth,p}});ctx.lineWidth=.7;for(let i=0;i<coords.length;i++){for(let j=i+1;j<coords.length;j++){const a=coords[i],b=coords[j],dist=Math.hypot(a.x-b.x,a.y-b.y);if(dist<Math.min(W,H)*.19){ctx.strokeStyle='rgba(184,240,90,'+(1-dist/(Math.min(W,H)*.19))*.22+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}}
+ coords.forEach((n,i)=>{const r=1.2+n.p.depth*2.4;ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);ctx.fillStyle=i%7===0?'#b8f05a':'rgba(198,224,229,.72)';ctx.shadowBlur=i%7===0?12:0;ctx.shadowColor='#b8f05a';ctx.fill();ctx.shadowBlur=0});
+ ctx.beginPath();ctx.arc(cx,cy,scale*.67,0,Math.PI*2);ctx.strokeStyle='rgba(184,240,90,.12)';ctx.setLineDash([3,9]);ctx.stroke();ctx.setLineDash([]);
+ if(radar){const angle=t*.0007;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,scale*.95,angle-.28,angle+.28);ctx.closePath();ctx.fillStyle='rgba(184,240,90,.12)';ctx.fill();ctx.strokeStyle='rgba(184,240,90,.45)';ctx.stroke()}
+ raf=requestAnimationFrame(draw)}
+ resize();addEventListener('resize',resize,{passive:true});if(!paused)raf=requestAnimationFrame(draw);
+ // Try C++ WASM build; fallback remains fully functional without it.
+ if(typeof createGhostEngine==='function'){createGhostEngine().then(m=>{wasm=m;if(engineLabel)engineLabel.textContent='C++ / WASM';if(worldEngine)worldEngine.textContent='C++ WASM'}).catch(()=>{})}
+ $('#motion-toggle')?.addEventListener('click',e=>{paused=!paused;e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent='MOTION: '+(paused?'OFF':'ON');if(paused)cancelAnimationFrame(raf);else raf=requestAnimationFrame(draw)});
+ $('#radar-toggle')?.addEventListener('click',e=>{radar=!radar;e.currentTarget.setAttribute('aria-pressed',String(radar));e.currentTarget.textContent='RADAR SCAN: '+(radar?'ON':'OFF');$('#ghost-world')?.classList.toggle('radar-on',radar)});
+ // Optional synthesised ambient sound, only after explicit opt-in.
+ let audio=null,osc=null,gain=null;$('#sound-toggle')?.addEventListener('click',async e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';if(on){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=audio||new AC();await audio.resume();osc=audio.createOscillator();gain=audio.createGain();osc.type='sine';osc.frequency.value=55;gain.gain.value=.018;osc.connect(gain).connect(audio.destination);osc.start()}else if(osc){osc.stop();osc=null}e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent='SOUND: '+(on?'ON':'OFF')});
+ // Terminal
+ const output=$('#terminal-output'),form=$('#terminal-form'),input=$('#terminal-input');
+ const commands={help:'Available: help, about, skills, projects, certificate, contact, clear, whoami, matrix.',about:'Paul Tawiah — Ghana-based aspiring cybersecurity professional. Focus: security fundamentals, IT support and practical learning.',skills:'Security fundamentals | Networking & DNS | Windows support | Linux foundations | Security operations study.',projects:'Practice: Windows Server DNS, Windows troubleshooting, security foundations. Creative: PT Dancehall and Little Security.',certificate:'Google Cybersecurity Professional Certificate (v.2), completed August 2026. Verification link is on this portfolio.',contact:'GitHub: github.com/paultawiah | Open to entry-level IT support and cybersecurity opportunities.',whoami:'PAUL TAWIAH / LEARNER / BUILDER / SECURITY MINDED.'};
+ function print(text,kind='response'){const p=document.createElement('p');p.className=kind;p.textContent=text;output.appendChild(p);output.scrollTop=output.scrollHeight}
+ form?.addEventListener('submit',e=>{e.preventDefault();const raw=input.value.trim(),cmd=raw.toLowerCase();if(!raw)return;print('pt@ghost:~$ '+raw,'command');if(cmd==='clear')output.innerHTML='';else if(cmd==='matrix')print('ACCESS GRANTED. Curiosity is the only backdoor. [EASTER EGG: GHOST MODE]');else print(commands[cmd]||'Command not found. Type help to see available commands.');input.value=''});
+ // Knowledge graph inspector
+ const details={core:['PAUL TAWIAH','A developing cybersecurity professional focused on strong fundamentals, practical learning and creative experimentation.','IDENTITY NODE / ROOT'],security:['SECURITY FUNDAMENTALS','Threat awareness, risk concepts, security controls and incident-response foundations from structured study.','LEARNING NODE / SECURITY'],networking:['NETWORKING','Network fundamentals, DNS concepts and Windows Server forward lookup zone practice.','PRACTICE NODE / NETWORK'],linux:['LINUX','Building familiarity with Linux environments, command-line navigation and essential system workflows.','LEARNING NODE / LINUX'],support:['IT SUPPORT','Windows installation, hardware checks and basic first-line troubleshooting.','EXPERIENCE NODE / SUPPORT'],google:['GOOGLE CERTIFICATE','Google Cybersecurity Professional Certificate (v.2), completed in 2026.','CREDENTIAL NODE / VERIFIED'],creative:['CREATIVE WORK','AI-assisted dancehall production through PT Dancehall and cybersecurity education content through Little Security.','CREATOR NODE / PROJECTS']};
+ $$('.map-node').forEach(btn=>btn.addEventListener('click',()=>{ $$('.map-node').forEach(n=>n.classList.remove('is-active'));btn.classList.add('is-active');const d=details[btn.dataset.node];$('#map-title').textContent=d[0];$('#map-description').textContent=d[1];$('#map-tag').textContent=d[2]}));
+ // Simulated SOC event feed. Never represents real monitoring.
+ const feed=$('#soc-feed'),events=[['INFO','Lab heartbeat confirmed.'],['REVIEW','Unusual login pattern flagged for analyst review.'],['PASS','Endpoint policy check passed.'],['ALERT','Multiple failed sign-in attempts in training scenario.'],['REVIEW','DNS query requires further inspection.'],['INFO','Training log archived successfully.']];
+ let eventCount=128,openCount=3;function clock(){const d=new Date();return d.toLocaleTimeString('en-GB',{hour12:false})}const clockEl=$('#soc-clock');if(clockEl)clockEl.textContent=clock();setInterval(()=>{if(clockEl)clockEl.textContent=clock()},1000);
+ $('#soc-event')?.addEventListener('click',()=>{const [type,msg]=events[Math.floor(Math.random()*events.length)],p=document.createElement('p'),time=document.createElement('time'),b=document.createElement('b');time.textContent=clock();b.textContent=type;b.className='event-'+type.toLowerCase();p.append(time,b,document.createTextNode(msg));feed.prepend(p);while(feed.children.length>10)feed.lastElementChild.remove();eventCount++;if(type==='REVIEW'||type==='ALERT')openCount++;$('#soc-events').textContent=eventCount;$('#soc-open').textContent=String(openCount).padStart(2,'0')});
+ $('#soc-clear')?.addEventListener('click',()=>feed.replaceChildren());
+ // Secret command easter egg
+ const toast=$('#ghost-easter');let toastTimer;function easter(){toast.textContent='GHOST MODE UNLOCKED — STAY CURIOUS. STAY ETHICAL.';toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+ let keyBuffer='';document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;keyBuffer=(keyBuffer+e.key.toLowerCase()).slice(-5);if(keyBuffer==='ghost')easter()});
+ // Subtle precision cursor on mouse devices; no touch interference.
+ if(matchMedia('(pointer:fine)').matches&&!reduce){const cursor=document.createElement('div');cursor.className='ghost-cursor';document.body.append(cursor);document.addEventListener('mousemove',e=>{cursor.style.display='block';cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});document.addEventListener('mouseleave',()=>cursor.style.display='none')}
 })();
