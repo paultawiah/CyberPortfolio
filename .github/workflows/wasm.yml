@@ -1,0 +1,37 @@
+name: Build C++ WebAssembly engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "animation.cpp"
+      - ".github/workflows/wasm.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+      - name: Compile C++ animation engine
+        run: |
+          emcc animation.cpp -O3 -std=c++17 \
+            -sMODULARIZE=1 \
+            -sEXPORT_NAME=createGhostEngine \
+            -sEXPORTED_FUNCTIONS='["_particle_x","_particle_y","_engine_version"]' \
+            -sEXPORTED_RUNTIME_METHODS='[]' \
+            -sALLOW_MEMORY_GROWTH=1 \
+            -o animation.js
+      - name: Commit browser-ready WASM assets
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Build C++ WebAssembly animation engine"
+          file_pattern: "animation.js animation.wasm"
