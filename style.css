@@ -33,3 +33,48 @@
 @media(max-width:900px){.creative-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.creative-section{padding:85px 0}.creative-grid{grid-template-columns:1fr}.creative-art{height:260px}.creative-copy{padding:22px}.creative-copy>p:not(.creative-type){min-height:0}}
 @media(max-width:390px){.creative-art{height:230px}.video-frame{height:185px}}
+
+
+/* CINEMATIC MOTION SYSTEM */
+@keyframes heroRise{from{opacity:0;transform:translate3d(0,34px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes posterDrift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(.35deg)}}
+@keyframes networkDash{to{stroke-dashoffset:-42}}
+@keyframes nodePulse{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.5)}}
+@keyframes shieldGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(184,240,90,0))}50%{filter:drop-shadow(0 0 16px rgba(184,240,90,.65))}}
+@keyframes waveformDance{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes stampIn{from{opacity:0;transform:translateY(12px) rotate(-5deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.hero-copy>*{animation:heroRise .85s cubic-bezier(.2,.75,.25,1) both}
+.hero-copy>*:nth-child(1){animation-delay:.08s}
+.hero-copy>*:nth-child(2){animation-delay:.18s}
+.hero-copy>*:nth-child(3){animation-delay:.3s}
+.hero-copy>*:nth-child(4){animation-delay:.42s}
+.hero-copy>*:nth-child(5){animation-delay:.52s}
+.hero-poster{animation:heroRise 1s .2s cubic-bezier(.2,.75,.25,1) both}
+.hero-poster .network-art{animation:posterDrift 8s 1.2s ease-in-out infinite}
+.network-art>g:first-child path{stroke-dasharray:8 8;animation:networkDash 7s linear infinite}
+.network-art>circle:first-of-type{transform-box:fill-box;transform-origin:center;animation:nodePulse 3.2s ease-in-out infinite}
+.network-art>path{animation:shieldGlow 4s ease-in-out infinite}
+.poster-bottom b{display:inline-block;animation:stampIn .7s both}
+.poster-bottom b:nth-of-type(1){animation-delay:.7s}
+.poster-bottom b:nth-of-type(2){animation-delay:1s}
+.hero-edge{animation:heroRise .8s .8s both}
+.js-motion [data-reveal]{opacity:0;transform:translate3d(0,32px,0);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.js-motion [data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0)}
+.capability-card,.lab-card,.creative-card,.credential-card{transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
+.capability-card:hover,.lab-card:hover,.creative-card:hover{transform:translateY(-8px);box-shadow:0 22px 45px rgba(0,0,0,.18)}
+.lab-art svg,.video-lock svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.lab-card:hover .lab-art svg,.creative-card:hover .video-lock svg{transform:scale(1.06) rotate(-2deg)}
+.music-disc{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.music-card:hover .music-disc{transform:rotate(28deg) scale(1.06)}
+.music-card:hover .music-orbit{animation:orbitSpin 14s linear infinite}
+.waveform i{transform-origin:center;animation:waveformDance .75s ease-in-out infinite alternate}
+.waveform i:nth-child(2n){animation-delay:.15s}.waveform i:nth-child(3n){animation-delay:.3s}.waveform i:nth-child(4n){animation-delay:.45s}
+.creative-stamp{transition:transform .4s ease,background .4s ease}
+.creative-card:hover .creative-stamp{transform:translateY(-4px) rotate(-2deg);background:var(--acid);color:var(--ink)}
+.contact-graphic{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.contact-poster:hover .contact-graphic{transform:rotate(12deg) scale(1.08)}
+.button,.creative-link,.contact-link{transition:transform .3s ease,color .3s ease,background .3s ease}
+@media(hover:hover) and (pointer:fine){.button:hover,.creative-link:hover,.contact-link:hover{transform:translateX(4px)}}
+@media(max-width:680px){.hero-poster .network-art{animation-duration:10s}.capability-card:hover,.lab-card:hover,.creative-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.14)}}
+@media(prefers-reduced-motion:reduce){.hero-copy>*,.hero-poster,.hero-edge,.hero-poster .network-art,.network-art>g:first-child path,.network-art>circle:first-of-type,.network-art>path,.poster-bottom b,.waveform i{animation:none!important}.js-motion [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}.capability-card,.lab-card,.creative-card,.credential-card,.lab-art svg,.video-lock svg,.music-disc,.contact-graphic{transition:none!important}}
