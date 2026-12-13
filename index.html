@@ -94,6 +94,50 @@
 
     <section class="intro-band" aria-label="Areas of focus"><span>Cybersecurity</span><span>IT support</span><span>Networking</span><span>Linux</span><span>Security operations</span></section>
 
+    <section class="visual-lab-section" id="visual-lab" aria-labelledby="visual-lab-title">
+      <div class="section visual-lab-inner">
+        <div class="visual-lab-heading">
+          <p class="section-kicker">VISUAL FIELD NOTES / 001</p>
+          <h2 id="visual-lab-title">See the signals.<br><span>Understand the system.</span></h2>
+          <p>Illustrated concepts from the world of cybersecurity, networking and security operations. These are visual learning aids, not live network telemetry.</p>
+        </div>
+        <div class="visual-lab-grid">
+          <article class="visual-tile topology-tile">
+            <div class="visual-tile-top"><span>01 / NETWORK TOPOLOGY</span><span>CONCEPT</span></div>
+            <svg class="topology-visual" viewBox="0 0 520 270" role="img" aria-label="Illustration of connected network devices">
+              <defs><radialGradient id="topoGlow"><stop stop-color="#b8f05a" stop-opacity=".42"/><stop offset="1" stop-color="#b8f05a" stop-opacity="0"/></radialGradient></defs>
+              <circle cx="260" cy="132" r="105" fill="url(#topoGlow)"/>
+              <g class="topo-lines" fill="none" stroke="#7f9aa4" stroke-width="1.5"><path d="M260 132 90 55 74 208 260 132 430 55 448 208 260 132 160 245 360 245 90 55 430 55 74 208 448 208"/><path d="M90 55 360 245M430 55 160 245"/></g>
+              <g class="topo-packets"><circle r="4"><animateMotion dur="4s" repeatCount="indefinite" path="M90 55 L260 132 L430 55"/></circle><circle r="4"><animateMotion dur="5s" repeatCount="indefinite" path="M74 208 L260 132 L448 208"/></circle></g>
+              <g class="topo-node"><circle cx="90" cy="55" r="13"/><circle cx="430" cy="55" r="13"/><circle cx="74" cy="208" r="13"/><circle cx="448" cy="208" r="13"/><circle cx="160" cy="245" r="10"/><circle cx="360" cy="245" r="10"/></g>
+              <circle class="topo-core-ring" cx="260" cy="132" r="43"/><circle cx="260" cy="132" r="27" fill="#b8f05a"/><path d="M260 111 276 117v13c0 13-7 21-16 27-9-6-16-14-16-27v-13z" fill="none" stroke="#0b1118" stroke-width="2.5"/><path d="m251 132 7 7 13-16" fill="none" stroke="#0b1118" stroke-width="2.5" stroke-linecap="round"/>
+              <g class="topo-labels"><text x="90" y="30">ENDPOINT</text><text x="430" y="30">DNS</text><text x="74" y="239">LAN</text><text x="448" y="239">LOGS</text></g>
+            </svg>
+            <div class="visual-tile-bottom"><strong>Connected devices</strong><span>Explore how systems communicate.</span></div>
+          </article>
+          <article class="visual-tile defense-tile">
+            <div class="visual-tile-top"><span>02 / DEFENSE LAYERS</span><span>CONCEPT</span></div>
+            <div class="defense-visual" role="img" aria-label="Layered shield illustration">
+              <div class="defense-orbit orbit-a"></div><div class="defense-orbit orbit-b"></div>
+              <svg viewBox="0 0 220 220" aria-hidden="true"><path d="M110 18 184 45v56c0 48-30 80-74 103-44-23-74-55-74-103V45z" fill="none" stroke="#b8f05a" stroke-width="2"/><path d="M110 39 163 59v42c0 36-22 61-53 79-31-18-53-43-53-79V59z" fill="#b8f05a" fill-opacity=".12" stroke="#b8f05a" stroke-width="1.5"/><path d="m78 111 21 21 44-48" fill="none" stroke="#b8f05a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="defense-tag tag-top">PREVENT</span><span class="defense-tag tag-right">DETECT</span><span class="defense-tag tag-bottom">RESPOND</span>
+            </div>
+            <div class="visual-tile-bottom"><strong>Defense in depth</strong><span>Security is a set of connected layers.</span></div>
+          </article>
+          <article class="visual-tile telemetry-tile">
+            <div class="visual-tile-top"><span>03 / EVENT TELEMETRY</span><span>DEMO DATA</span></div>
+            <div class="telemetry-visual" aria-label="Decorative simulated event chart">
+              <div class="telemetry-readout"><span>EVENT FLOW</span><b>SIMULATED</b></div>
+              <div class="telemetry-chart"><i style="--h:24%"></i><i style="--h:42%"></i><i style="--h:31%"></i><i style="--h:67%"></i><i style="--h:49%"></i><i style="--h:83%"></i><i style="--h:57%"></i><i style="--h:72%"></i><i style="--h:38%"></i><i style="--h:92%"></i><i style="--h:61%"></i><i style="--h:76%"></i><i style="--h:46%"></i><i style="--h:69%"></i><i style="--h:35%"></i><i style="--h:58%"></i></div>
+              <div class="telemetry-axis"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
+              <div class="telemetry-events"><span><i></i> AUTH EVENTS</span><span><i></i> SYSTEM LOGS</span><span><i></i> ALERT REVIEW</span></div>
+            </div>
+            <div class="visual-tile-bottom"><strong>Reading the signals</strong><span>Patterns help guide investigation.</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section about-section" id="about">
       <div class="section-heading"><h2>Curious by nature.<br><span>Careful by practice.</span></h2></div>
       <div class="about-copy"><p class="lead">I'm developing a career in cybersecurity with a foundation in IT support and hands-on technical learning.</p><p>I’ve completed the Google Cybersecurity Professional Certificate and have practical experience with Windows installation and basic troubleshooting. I’m continuing to build confidence through networking, Linux and security-focused practice labs.</p><p>My goal is to grow into a security role by staying curious, documenting what I learn and getting the fundamentals right.</p><a class="text-arrow" href="#contact">Have an opportunity or a useful challenge? <span aria-hidden="true">↗</span></a></div>
