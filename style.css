@@ -162,3 +162,61 @@
 .media-embed-video{aspect-ratio:9/16;max-width:360px;margin-inline:auto;}
 .media-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 @media(max-width:600px){.media-embed-audio{aspect-ratio:16/7;min-height:145px;}.media-embed-video{max-width:100%;}}
+
+
+/* Ghost Protocol — cinematic visual layer */
+.visual-lab-section{position:relative;isolation:isolate;overflow:hidden;padding:108px 0 118px;background:linear-gradient(135deg,#101d25 0%,#0b1118 52%,#13232b 100%);border-top:1px solid #293b44;border-bottom:1px solid #293b44}
+.visual-lab-section:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(184,240,90,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(184,240,90,.16) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000 45%,transparent)}
+.visual-lab-heading{max-width:760px;margin-bottom:48px}
+.visual-lab-heading h2{font:800 clamp(52px,7vw,88px)/.88 var(--display);letter-spacing:-.03em;margin:0 0 22px}
+.visual-lab-heading h2 span{color:var(--acid)}
+.visual-lab-heading>p:last-child{max-width:570px;color:#aabac1;font-size:17px}
+.visual-lab-grid{display:grid;grid-template-columns:1.25fr .85fr .85fr;gap:16px;align-items:stretch}
+.visual-tile{min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:390px;padding:20px;background:linear-gradient(145deg,#172933,#0d171e);border:1px solid #344953;box-shadow:0 18px 50px #0003;transition:transform .35s,border-color .35s,box-shadow .35s}
+.visual-tile:hover{transform:translateY(-7px);border-color:#91bd58;box-shadow:0 25px 60px #0006,0 0 35px #b8f05a12}
+.visual-tile-top,.visual-tile-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;font:9px var(--mono);letter-spacing:.08em;color:#91a5ad}
+.visual-tile-top span:last-child{color:var(--acid)}
+.visual-tile-bottom{display:grid;gap:6px;border-top:1px solid #344953;padding-top:15px;letter-spacing:0}
+.visual-tile-bottom strong{font:700 25px/.95 var(--display);color:#edf4f1}
+.visual-tile-bottom span{font:12px var(--body);color:#9aabb3}
+.topology-visual{width:100%;height:auto;max-height:265px;overflow:visible;margin:15px 0}
+.topo-lines{stroke-dasharray:5 8;animation:topoFlow 12s linear infinite}
+.topo-node circle{fill:#b8f05a;stroke:#0b1118;stroke-width:4;filter:drop-shadow(0 0 8px #b8f05a88);animation:nodePulse 2.8s ease-in-out infinite}
+.topo-node circle:nth-child(even){animation-delay:-1.2s}
+.topo-core-ring{fill:none;stroke:#b8f05a;stroke-width:1.5;stroke-dasharray:4 7;transform-origin:260px 132px;animation:coreSpin 18s linear infinite}
+.topo-packets circle{fill:#eaf4ef;filter:drop-shadow(0 0 5px #b8f05a)}
+.topo-labels{font:9px var(--mono);fill:#91a5ad;text-anchor:middle;letter-spacing:1px}
+.defense-visual{position:relative;min-height:265px;display:grid;place-items:center;overflow:hidden}
+.defense-visual svg{position:relative;z-index:2;width:180px;max-width:75%;filter:drop-shadow(0 0 25px #b8f05a22)}
+.defense-orbit{position:absolute;width:220px;height:110px;border:1px solid #b8f05a55;border-radius:50%;transform:rotate(-32deg);animation:coreSpin 14s linear infinite}
+.orbit-b{width:250px;height:145px;transform:rotate(52deg);border-color:#8ec4d255;animation-direction:reverse;animation-duration:20s}
+.defense-tag{position:absolute;font:8px var(--mono);letter-spacing:.1em;color:var(--acid);background:#0b1118;border:1px solid #385044;padding:6px 8px}
+.tag-top{top:17px;left:50%;transform:translateX(-50%)}
+.tag-right{right:2px;top:50%;transform:translateY(-50%)}
+.tag-bottom{bottom:17px;left:50%;transform:translateX(-50%)}
+.telemetry-visual{padding:20px 2px 10px;min-height:265px;display:flex;flex-direction:column;justify-content:center}
+.telemetry-readout,.telemetry-axis{display:flex;justify-content:space-between;gap:8px;font:8px var(--mono);color:#91a5ad}
+.telemetry-readout b{font-weight:400;color:var(--acid)}
+.telemetry-chart{height:150px;display:flex;align-items:end;gap:6px;padding:14px 0 10px;border-bottom:1px solid #536a73;background:repeating-linear-gradient(to bottom,transparent 0 36px,#31444c 37px,#31444c 38px)}
+.telemetry-chart i{flex:1;height:var(--h);min-width:3px;background:linear-gradient(0deg,#5e8d70,#b8f05a);transform-origin:bottom;animation:barRise 1.2s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 12px #b8f05a22}
+.telemetry-chart i:nth-child(3n){animation-delay:.12s}.telemetry-chart i:nth-child(4n){animation-delay:.24s}
+.telemetry-axis{padding-top:8px}
+.telemetry-events{display:grid;gap:7px;margin-top:16px}
+.telemetry-events span{font:8px var(--mono);color:#9aabb3}
+.telemetry-events i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acid);margin-right:7px;box-shadow:0 0 8px #b8f05a88}
+.hero-poster{box-shadow:0 28px 70px #0004,0 0 0 1px #d9f3f422;transition:transform .5s,box-shadow .5s}
+.hero-poster:hover{transform:perspective(900px) rotateY(-2deg) rotateX(1deg);box-shadow:0 35px 90px #0006,0 0 45px #b8f05a16}
+.network-art g:first-child path{stroke-dasharray:6 8;animation:topoFlow 18s linear infinite}
+.network-art circle{transform-box:fill-box;transform-origin:center;animation:nodePulse 3.4s ease-in-out infinite}
+.credential-card{box-shadow:0 18px 50px #172a1722;transition:transform .3s,box-shadow .3s}
+.credential-card:hover{transform:translateY(-5px);box-shadow:0 24px 60px #172a1733}
+.contact-poster{box-shadow:0 25px 70px #0003}
+.contact-graphic{animation:contactFloat 7s ease-in-out infinite}
+@keyframes topoFlow{to{stroke-dashoffset:-120}}
+@keyframes nodePulse{0%,100%{opacity:.72;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes coreSpin{to{transform:rotate(328deg)}}
+@keyframes barRise{from{transform:scaleY(.08);opacity:.35}to{transform:scaleY(1);opacity:1}}
+@keyframes contactFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(4deg)}}
+@media(max-width:900px){.visual-lab-grid{grid-template-columns:1fr 1fr}.topology-tile{grid-column:span 2}.visual-tile{min-height:350px}}
+@media(max-width:600px){.visual-lab-section{padding:78px 0}.visual-lab-heading{margin-bottom:32px}.visual-lab-heading h2{font-size:58px}.visual-lab-grid{grid-template-columns:1fr;gap:12px}.topology-tile{grid-column:auto}.visual-tile{min-height:330px;padding:16px}.topology-visual{max-height:235px}.defense-visual,.telemetry-visual{min-height:230px}.visual-tile:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.visual-tile,.hero-poster,.credential-card,.topo-lines,.topo-node circle,.topo-core-ring,.defense-orbit,.telemetry-chart i,.contact-graphic,.network-art g:first-child path,.network-art circle{animation:none!important;transition:none!important}.visual-tile:hover,.hero-poster:hover,.credential-card:hover{transform:none}}
